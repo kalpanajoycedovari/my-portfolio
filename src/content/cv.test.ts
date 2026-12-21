@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { cv, cvSchema, disputeMetrics, heroClaims, highlights, processSteps } from "./cv";
+import { buildHaltBannerStats, cv, cvSchema, disputeMetrics, heroClaims, highlights, processSteps } from "./cv";
 
 const source = fileURLToPath(new URL("../", import.meta.url));
 const testFile = /(?:^|\/)__tests__\//u;
@@ -48,6 +48,37 @@ describe("CV foundation", () => {
     }
     for (const step of processSteps) {
       for (const words of step.evidence) expect(sourceEntries.get(step.source), step.title).toContain(words);
+    }
+  });
+
+  it("supports the project taglines and key tools", () => {
+    for (const { name, tagline, keyTools, stack, highlights: bullets } of cv.projects) {
+      const evidence = new Set(bullets.join(" ").toLowerCase().match(/[a-z]+/g));
+      for (const word of tagline.toLowerCase().split(" ").filter((word) => word !== "from")) {
+        expect(evidence.has(word), name + " tagline word " + word).toBe(true);
+      }
+      for (const tool of keyTools) {
+        // The short card label may omit a model/version qualifier in parentheses.
+        expect(stack.some((item) => item === tool || item.startsWith(tool + " (")), name + " tool " + tool).toBe(true);
+      }
+    }
+  });
+
+  it("supports each statistic in the Build Halt banner", () => {
+    const [dates, users, retrieval] = buildHaltBannerStats;
+    const experience = cv.experience.find(({ company }) => company === dates.label);
+    expect(experience).toBeDefined();
+    const [startMonth, endMonth, year] = dates.value.match(/\w+/g) ?? [];
+    expect(experience?.dates).toBe([startMonth, year, "–", endMonth, year].join(" "));
+    expect(experience?.highlights[0]).toContain(users.value + " staff");
+    expect(experience?.highlights[0]).toContain("used daily in production");
+    for (const word of retrieval.value.split(" ")) {
+      expect(experience?.highlights.join(" ").toLowerCase()).toContain(word.toLowerCase());
+    }
+    const engineering = cv.skills["AI Engineering"].join(" ").toLowerCase();
+    for (const word of ["dense", "BM25", "search"]) {
+      expect(retrieval.label.toLowerCase()).toContain(word.toLowerCase());
+      expect(engineering).toContain(word.toLowerCase());
     }
   });
 

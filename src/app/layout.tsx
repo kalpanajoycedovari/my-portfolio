@@ -9,6 +9,8 @@ const sans = Jost({ subsets: ["latin"], variable: "--font-jost" });
 const script = Allura({ subsets: ["latin"], weight: "400", variable: "--font-allura" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(portfolioUrl),
+  alternates: { canonical: portfolioUrl },
   title: `${cv.name} | ${cv.title}`,
   description: `Browse projects, experience, skills and education for ${cv.name}, ${cv.title}, based in ${cv.location}.`,
 };

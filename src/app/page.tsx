@@ -3,7 +3,7 @@ import { AgentFlow } from "../components/AgentFlow";
 import { Badge, Cover, SocialMark, Star } from "../components/EditorialArt";
 import { FadeIn } from "../components/FadeIn";
 import { ProjectDialog } from "../components/ProjectDialog";
-import { cv, demoHostingNote, disputeMetrics, heroClaims, highlights, portfolioUrl, processSteps } from "../content/cv";
+import { buildHaltBannerStats, cv, demoHostingNote, disputeMetrics, heroClaims, highlights, portfolioUrl, processSteps } from "../content/cv";
 
 const [buildHalt] = cv.experience;
 const signature = cv.name.split(" ")[1];
@@ -51,7 +51,7 @@ export default function Home() {
             </p>
             <div className="signature">
               <p className="font-signature" aria-hidden="true">{signature}</p>
-              <div className="signature-name caps"><h1 id="name">{cv.name}</h1> <span aria-hidden="true">·</span> <span>{cv.title}</span></div>
+              <div className="signature-name caps"><h1 id="name" className="sr-only">{cv.name}</h1><span>{cv.title}</span></div>
             </div>
             <div className="hero-links caps">
               <span className="location-item"><MapPin size={19} aria-hidden="true" />Based in {cv.location}</span>
@@ -63,7 +63,7 @@ export default function Home() {
             <div className="hero-arch">
               <div className="orbit" aria-hidden="true" />
               <Star className="arch-star" />
-              <AgentFlow vertical />
+              <AgentFlow />
             </div>
             <aside className="hero-stats" aria-label="Career highlights">
               <Star />
@@ -87,10 +87,14 @@ export default function Home() {
                 {cv.projects.map((project, index) => (
                   <ProjectDialog key={project.name} label={project.name} card={
                     <>
-                      <Cover index={index} />
+                      <span className="work-cover">
+                        <Cover index={index} />
+                        {project.demo && <span className="work-demo caps">Live demo</span>}
+                      </span>
                       <span className="work-item">
                         <span className="work-label caps">{project.name}</span>
-                        <span className="work-stack caps">{project.stack.slice(0, 2).join(" · ")}</span>
+                        <span className="work-tagline">{project.tagline}</span>
+                        <span className="work-stack caps">{project.keyTools.join(" · ")}</span>
                         <span className="round work-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
                       </span>
                     </>
@@ -126,7 +130,7 @@ export default function Home() {
                       <span className="round" aria-hidden="true"><Icon size={19} strokeWidth={1.5} /></span>
                       <div>
                         <h3 className="caps">{category}</h3>
-                        <p>{index === skillIcons.length - 1 ? <>{skills.slice(0, -1).join(" · ")} · <span className="last-skill">{skills.at(-1)}</span></> : skills.join(" · ")}</p>
+                        <p>{skills.join(" · ")}</p>
                       </div>
                     </li>
                   );
@@ -142,9 +146,16 @@ export default function Home() {
             <h2 id="highlight-title" className="font-display">Slack agent in daily production.</h2>
             <p className="highlight-copy">{buildHalt.highlights[0]}</p>
           </FadeIn>
-          <div className="banner-flow">
-            <AgentFlow />
-            <Badge id="work-badge" text={`${buildHalt.company} · ${buildHalt.role} ·`} />
+          <div className="banner-details">
+            <dl className="banner-stats">
+              {buildHaltBannerStats.map(({ value, label }) => (
+                <div key={label}>
+                  <dt className="caps">{label}</dt>
+                  <dd className="font-display">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Badge id="work-badge" fullCircle text={`${buildHalt.company} · ${buildHalt.role} ·`} />
           </div>
         </section>
 

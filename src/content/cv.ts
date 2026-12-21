@@ -33,6 +33,8 @@ export const cvSchema = z.strictObject({
   projects: z.array(z.strictObject({
     name: text,
     year: z.string().regex(/^\d{4}$/),
+    tagline: text,
+    keyTools: list,
     stack: list,
     demo: httpsUrl.optional(),
     github: httpsUrl.optional(),
@@ -139,6 +141,8 @@ export const cv: CV = {
   projects: [
     {
       name: "Dispute Engine",
+      tagline: "Stripe chargeback engine",
+      keyTools: ["PostgreSQL", "scikit-learn"],
       year: "2026",
       stack: [
         "Python",
@@ -158,6 +162,8 @@ export const cv: CV = {
     },
     {
       name: "Ticket Priority Agent",
+      tagline: "Prioritises support tickets",
+      keyTools: ["Groq", "pytest"],
       year: "2026",
       stack: [
         "Python",
@@ -175,6 +181,8 @@ export const cv: CV = {
     },
     {
       name: "Agent Governance Layer",
+      tagline: "Audit reports from agent traces",
+      keyTools: ["n8n", "Qdrant"],
       year: "2026",
       stack: [
         "Python",
@@ -240,4 +248,12 @@ export const processSteps = [
     title: "Ship", description: "Human approval before chargeback submission.",
     source: cv.projects[0].name, evidence: ["human approval and exactly-once submission"],
   },
+] as const;
+
+const [buildHalt] = cv.experience;
+
+export const buildHaltBannerStats = [
+  { value: buildHalt.dates.replace(/ (\d{4})(?= – .*\1$)/, ""), label: buildHalt.company },
+  { value: highlights[0].value, label: "Daily users" },
+  { value: "Hybrid RAG", label: "Dense + BM25 search" },
 ] as const;

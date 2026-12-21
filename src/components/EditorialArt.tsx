@@ -14,13 +14,18 @@ export function SocialMark({ type }: { type: "github" | "linkedin" }) {
   );
 }
 
-export function Badge({ id, text }: { id: string; text: string }) {
+export function Badge({ id, text, fullCircle = false }: { id: string; text: string; fullCircle?: boolean }) {
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
+  const label = text.toUpperCase();
+  // Reserve one average character advance for the seam between the last and first glyph.
+  const trackLength = circumference * label.length / (label.length + 1);
   return (
     <span className="badge" aria-hidden="true">
       <svg viewBox="0 0 100 100" className="badge-track">
-        <path id={id} d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" fill="none" />
-        <text textLength="248" lengthAdjust="spacingAndGlyphs">
-          <textPath href={`#${id}`}>{text.toUpperCase()}</textPath>
+        <path id={id} d={`M50 50 m-${radius} 0 a${radius} ${radius} 0 1 1 ${radius * 2} 0 a${radius} ${radius} 0 1 1 -${radius * 2} 0`} fill="none" />
+        <text textLength={fullCircle ? trackLength : 248} lengthAdjust={fullCircle ? "spacing" : "spacingAndGlyphs"}>
+          <textPath href={`#${id}`}>{label}</textPath>
         </text>
       </svg>
       <Star />

@@ -1,9 +1,10 @@
-import { ArrowUpRight, Braces, CheckCheck, Database, Fingerprint, GitPullRequest, Globe2, Layers, MapPin, ScanLine, Workflow } from "lucide-react";
+import { ArrowUpRight, Braces, CheckCheck, Database, Fingerprint, GitPullRequest, Layers, MapPin, ScanLine, Workflow } from "lucide-react";
 import { AgentFlow } from "../components/AgentFlow";
 import { Badge, Cover, SocialMark, Star } from "../components/EditorialArt";
 import { FadeIn } from "../components/FadeIn";
+import { ProjectPipeline } from "../components/ProjectPipeline";
 import { ProjectDialog } from "../components/ProjectDialog";
-import { buildHaltBannerStats, cv, demoHostingNote, disputeMetrics, heroClaims, highlights, portfolioUrl, processSteps } from "../content/cv";
+import { buildHaltBannerStats, cv, demoHostingNote, disputeMetrics, heroClaims, highlights, processSteps } from "../content/cv";
 
 const [buildHalt] = cv.experience;
 const signature = cv.name.split(" ")[1];
@@ -25,6 +26,19 @@ function SocialLinks({ iconsOnly = false }: { iconsOnly?: boolean }) {
 
 function Heading({ id, children }: { id: string; children: string }) {
   return <h2 className="section-heading font-display" id={id}>{children}<Star /></h2>;
+}
+
+function toolName(value: string) {
+  return value.replaceAll("-", "‑");
+}
+
+function ToolList({ values }: { values: string[] }) {
+  return values.map((value, index) => (
+    <span key={value}>
+      <span className="nowrap">{toolName(value)}{index < values.length - 1 ? " ·" : ""}</span>
+      {index < values.length - 1 ? " " : ""}
+    </span>
+  ));
 }
 
 function Details({ values }: { values: string[] }) {
@@ -94,17 +108,18 @@ export default function Home() {
                       <span className="work-item">
                         <span className="work-label caps">{project.name}</span>
                         <span className="work-tagline">{project.tagline}</span>
-                        <span className="work-stack caps">{project.keyTools.join(" · ")}</span>
+                        <span className="work-stack caps"><ToolList values={project.keyTools} /></span>
                         <span className="round work-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
                       </span>
                     </>
                   }>
                     <p className="caps entry-date">{project.year}</p>
                     <h3 className="dialog-title font-display">{project.name}</h3>
-                    <ul className="tags" role="list">{project.stack.map((skill) => <li key={skill}>{skill}</li>)}</ul>
+                    <ul className="tags" role="list">{project.stack.map((skill) => <li key={skill} className="nowrap">{toolName(skill)}</li>)}</ul>
                     {project.name === disputeMetrics.source && (
                       <ul className="tags metrics" role="list">{disputeMetrics.items.map(({ label }) => <li key={label}>{label}</li>)}</ul>
                     )}
+                    {project.pipeline && <ProjectPipeline title={project.name} steps={project.pipeline} />}
                     <Details values={project.highlights} />
                     {(project.demo || project.github) && (
                       <div className="dialog-links">
@@ -130,7 +145,7 @@ export default function Home() {
                       <span className="round" aria-hidden="true"><Icon size={19} strokeWidth={1.5} /></span>
                       <div>
                         <h3 className="caps">{category}</h3>
-                        <p>{skills.join(" · ")}</p>
+                        <p><ToolList values={skills} /></p>
                       </div>
                     </li>
                   );
@@ -220,12 +235,11 @@ export default function Home() {
         </div>
         <div className="footer-art">
           <div className="footer-arch wash font-display" aria-hidden="true">{monogram}<Star /></div>
-          <Badge id="footer-badge" text={`${cv.name} · ${cv.title} ·`} />
+          <Badge id="footer-badge" fullCircle text={`${signature} · ${cv.title} ·`} />
         </div>
         <div className="footer-links caps">
           <span className="location-item"><MapPin size={19} aria-hidden="true" />{cv.location}</span>
           <SocialLinks />
-          <a href={portfolioUrl} rel="noopener noreferrer"><Globe2 size={19} aria-hidden="true" /><span>{new URL(portfolioUrl).hostname}</span></a>
         </div>
         <p className="copyright caps">© {process.env.PORTFOLIO_BUILD_YEAR}</p>
       </footer>

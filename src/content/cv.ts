@@ -35,6 +35,7 @@ export const cvSchema = z.strictObject({
     year: z.string().regex(/^\d{4}$/),
     tagline: text,
     keyTools: list,
+    pipeline: z.array(z.strictObject({ label: text, evidence: text })).min(1).optional(),
     stack: list,
     demo: httpsUrl.optional(),
     github: httpsUrl.optional(),
@@ -120,7 +121,7 @@ export const cv: CV = {
     {
       role: "Coding Teacher",
       company: "Innovation POD",
-      dates: "2026 – Present",
+      dates: "Sep 2026 – Present",
       highlights: [
         "Teach Python and Java to beginners, adapting explanations to each learner’s pace and guiding them to write their own code."
       ]
@@ -143,6 +144,14 @@ export const cv: CV = {
       name: "Dispute Engine",
       tagline: "Stripe chargeback engine",
       keyTools: ["PostgreSQL", "scikit-learn"],
+      pipeline: [
+        { label: "Stripe webhook", evidence: "verified, idempotent webhooks" },
+        { label: "Job queue", evidence: "PostgreSQL job queue with retries" },
+        { label: "Win model", evidence: "a calibrated win-probability model" },
+        { label: "LLM draft", evidence: "Gated LLM drafts" },
+        { label: "Human approval", evidence: "human approval" },
+        { label: "Submit", evidence: "exactly-once submission" },
+      ],
       year: "2026",
       stack: [
         "Python",
@@ -234,19 +243,26 @@ export const disputeMetrics = {
 export const processSteps = [
   {
     title: "Mask data", description: "Develop against masked sample data.",
-    source: cv.experience[0].company, evidence: ["Developed against masked sample data"],
+    evidence: [{ source: cv.experience[0].company, words: "Developed against masked sample data" }],
   },
   {
     title: "Ground", description: "Hybrid search over source records.",
-    source: cv.experience[0].company, evidence: ["used hybrid search", "ground answers in source records"],
+    evidence: [
+      { source: cv.experience[0].company, words: "used hybrid search" },
+      { source: cv.experience[0].company, words: "ground answers in source records" },
+    ],
   },
   {
     title: "Test", description: "pytest suites and GitHub Actions CI.",
-    source: cv.projects[0].name, evidence: ["pytest tests and GitHub Actions CI"],
+    evidence: [{ source: cv.projects[0].name, words: "pytest tests and GitHub Actions CI" }],
   },
   {
-    title: "Ship", description: "Human approval before chargeback submission.",
-    source: cv.projects[0].name, evidence: ["human approval and exactly-once submission"],
+    title: "Ship", description: "Human-in-the-loop review before anything goes out.",
+    evidence: [
+      { source: cv.projects[0].name, words: "human approval" },
+      { source: cv.projects[1].name, words: "human-in-the-loop escalation" },
+      { source: cv.projects[2].name, words: "human review" },
+    ],
   },
 ] as const;
 

@@ -47,7 +47,16 @@ describe("CV foundation", () => {
       expect(sourceEntries.get(disputeMetrics.source), label).toContain(evidence);
     }
     for (const step of processSteps) {
-      for (const words of step.evidence) expect(sourceEntries.get(step.source), step.title).toContain(words);
+      for (const { source, words } of step.evidence) expect(sourceEntries.get(source), step.title).toContain(words);
+    }
+  });
+
+  it("ties the dispute pipeline to its project bullets", () => {
+    const project = cv.projects.find(({ name }) => name === disputeMetrics.source);
+    expect(project?.pipeline).toHaveLength(6);
+    expect(project?.highlights.join(" ")).toContain("Stripe");
+    for (const { label, evidence } of project?.pipeline ?? []) {
+      expect(project?.highlights.join(" "), label).toContain(evidence);
     }
   });
 

@@ -1,0 +1,51 @@
+@import "tailwindcss" source("../");
+@config "../../tailwind.config.mjs";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F7FAFC;
+  --surface: #FFFFFF;
+  --ink: #0B1B3A;
+  --muted: #5B6B86;
+  --accent: #38B6FF;
+  --accent-soft: #E3F4FF;
+  --navy: #0B1B3A;
+  --navy-2: #13284F;
+  --border: #E2E8F0;
+  --accent-text: #00629C;
+  --on-navy: #EAF4FF;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #070F22;
+    --surface: #0E1A36;
+    --ink: #EAF4FF;
+    --muted: #93A4C3;
+    --accent: #5CC6FF;
+    --accent-soft: #0F2A4A;
+    --border: #1E2E52;
+    --accent-text: var(--accent);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070F22;
+  --surface: #0E1A36;
+  --ink: #EAF4FF;
+  --muted: #93A4C3;
+  --accent: #5CC6FF;
+  --accent-soft: #0F2A4A;
+  --border: #1E2E52;
+  --accent-text: var(--accent);
+}
+
+/* Use accent-text on light surfaces, navy on accent fills, and on-navy on navy fills.
+   Border and swatch colours are decorative. Use accent-text for visible focus rings. */
+body {
+  background: var(--bg);
+  color: var(--ink);
+}

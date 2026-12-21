@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { cv, cvSchema } from "./cv";
+import { cv, cvSchema, dailySlackUsers, heroKeywords } from "./cv";
 
 const source = fileURLToPath(new URL("../", import.meta.url));
 const testFile = /(?:^|\/)__tests__\//u;
@@ -28,6 +28,13 @@ async function sourceFiles(): Promise<string[]> {
 describe("CV foundation", () => {
   it("matches the CV schema", () => {
     expect(cvSchema.safeParse(cv).success).toBe(true);
+  });
+
+  it("sources hero keywords and the Slack usage count from the CV", () => {
+    const source = cv.summary.replace(/\bautomations\b/g, "automation");
+    for (const keyword of heroKeywords) expect(source).toContain(keyword);
+    expect(dailySlackUsers).toMatch(/^\d+\+$/);
+    expect(cv.experience[0].highlights[0]).toContain(dailySlackUsers + " staff");
   });
 
   it("keeps phone numbers, email addresses and em dashes out of site source", async () => {

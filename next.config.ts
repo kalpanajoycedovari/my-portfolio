@@ -3,6 +3,18 @@ import { contentSecurityPolicy } from "./src/security/csp";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: {
+    PORTFOLIO_BUILD_YEAR: String(new Date().getUTCFullYear()),
+  },
+  async redirects() {
+    return [
+      { source: "/projects/:path*", destination: "/#work", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/education", destination: "/#education", permanent: true },
+      { source: "/contact", destination: "/", permanent: true },
+      { source: "/blog/:path*", destination: "/", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

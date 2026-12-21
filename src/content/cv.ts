@@ -193,3 +193,7 @@ export const cv: CV = {
     "Hindi"
   ]
 };
+export const heroKeywords = ["AI agents", "RAG", "workflow automation"] as const;
+
+export const dailySlackUsers =
+  cv.experience[0].highlights[0].match(/\b\d+\+(?= staff)/)?.[0] ?? "";

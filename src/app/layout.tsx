@@ -5,29 +5,17 @@ import type { ReactNode } from "react";
 import { cv } from "../content/cv";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-instrument-serif",
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-});
+const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-instrument-serif" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
   title: `${cv.name} | ${cv.title}`,
-  description: cv.title,
+  description: `Browse projects, experience, skills and education for ${cv.name}, ${cv.title}.`,
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  // Render with the CSP nonce from the current request.
+  // Render for the current request so Next.js can apply its CSP nonce.
   await connection();
 
   return (

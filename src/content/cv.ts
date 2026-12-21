@@ -7,6 +7,7 @@ const httpsUrl = z.url({ protocol: /^https$/ });
 export const cvSchema = z.strictObject({
   name: text,
   title: text,
+  location: text,
   links: z.strictObject({
     linkedin: httpsUrl,
     github: httpsUrl,
@@ -45,6 +46,8 @@ export type CV = z.infer<typeof cvSchema>;
 export const cv: CV = {
   name: "Kalpana Joyce Dovari",
   title: "AI Engineer",
+  // Shown on the portfolio only. Intentionally omitted from the CV document.
+  location: "London, UK",
   links: {
     linkedin: "https://linkedin.com/in/kalpanajoycedovari",
     github: "https://github.com/kalpanajoycedovari"

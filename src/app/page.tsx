@@ -1,4 +1,4 @@
-import { ArrowUpRight, Braces, CheckCheck, Database, Fingerprint, GitPullRequest, Globe2, Layers, ScanLine, Workflow } from "lucide-react";
+import { ArrowUpRight, Braces, CheckCheck, Database, Fingerprint, GitPullRequest, Globe2, Layers, MapPin, ScanLine, Workflow } from "lucide-react";
 import { AgentFlow } from "../components/AgentFlow";
 import { Badge, Cover, SocialMark, Star } from "../components/EditorialArt";
 import { FadeIn } from "../components/FadeIn";
@@ -53,7 +53,10 @@ export default function Home() {
               <p className="font-signature" aria-hidden="true">{signature}</p>
               <div className="signature-name caps"><h1 id="name">{cv.name}</h1> <span aria-hidden="true">·</span> <span>{cv.title}</span></div>
             </div>
-            <div className="hero-links caps"><SocialLinks /></div>
+            <div className="hero-links caps">
+              <span className="location-item"><MapPin size={19} aria-hidden="true" />Based in {cv.location}</span>
+              <SocialLinks />
+            </div>
           </div>
 
           <div className="hero-art">
@@ -209,6 +212,7 @@ export default function Home() {
           <Badge id="footer-badge" text={`${cv.name} · ${cv.title} ·`} />
         </div>
         <div className="footer-links caps">
+          <span className="location-item"><MapPin size={19} aria-hidden="true" />{cv.location}</span>
           <SocialLinks />
           <a href={portfolioUrl} rel="noopener noreferrer"><Globe2 size={19} aria-hidden="true" /><span>{new URL(portfolioUrl).hostname}</span></a>
         </div>

@@ -11,6 +11,7 @@ const testExtension = /\.(?:test|spec)\.[cm]?[jt]sx?$/u;
 const prohibited = {
   "email address": /[a-z\d.!#$%&'*+/=?^_{|}~-]+@(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}/iu,
   "UK or international phone number": /(?<![\w#])(?:\+|00)[ \t]*[1-9](?:[ \t().-]*\d){6,14}(?![ \t().-]*\d)|(?<![\w#])(?:\(?0\)?)[1-9](?:[ \t().-]*\d){8,9}(?![ \t().-]*\d)/u,
+  "UK postcode": /\b(?:GIR\s*0AA|[A-Z]{1,2}\d(?:\d|[A-Z])?\s*\d[A-Z]{2})\b/iu,
   "em dash": /\u2014/u,
 };
 
@@ -50,13 +51,19 @@ describe("CV foundation", () => {
     }
   });
 
-  it("keeps phone numbers, email addresses and em dashes out of site source", async () => {
+  it("keeps phone numbers, email addresses, UK postcodes and em dashes out of site source", async () => {
     const files = await sourceFiles();
     expect(files.length).toBeGreaterThan(0);
     const findings = await Promise.all(files.map(async (file) => {
       const contents = await readFile(file, "utf8");
       return Object.entries(prohibited)
-        .filter(([, pattern]) => pattern.test(contents))
+        .filter(([label, pattern]) => {
+          // Compact postcode shapes can coincide with CSS hex colour literals.
+          const text = label === "UK postcode" && file.endsWith(".css")
+            ? contents.replace(/(?<=[:\s,])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{4}|[\da-f]{3})\b/gi, "")
+            : contents;
+          return pattern.test(text);
+        })
         .map(([label]) => relative(source, file) + " contains " + label);
     }));
 

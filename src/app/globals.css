@@ -46,7 +46,7 @@ button { cursor: pointer; }
 .signature-name { font-size: .76rem; margin-top: .7rem; }
 .signature-name h1 { display: inline; }
 .hero-links { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; margin-top: 1.65rem; font-size: .71rem; }
-.hero-links a, .footer-links a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+.hero-links a, .footer-links a, .location-item { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
 .hero-links a:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .hero-art { position: relative; min-width: 0; padding-inline: 1.4rem 4rem; padding-bottom: 2.5rem; }
 .hero-arch { display: grid; place-items: center; position: relative; min-height: clamp(23rem, 35vw, 30rem); border-radius: 50% 50% 1.5rem 1.5rem / 42% 42% 1.5rem 1.5rem; overflow: hidden; isolation: isolate; }

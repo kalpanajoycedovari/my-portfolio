@@ -1,18 +1,17 @@
-export function contentSecurityPolicy(nonce?: string): string {
+export function contentSecurityPolicy(): string {
   const development = process.env.NODE_ENV === "development";
-  const trustedScript = nonce ? ` 'nonce-${nonce}' 'strict-dynamic'` : "";
-  const trustedStyle = nonce ? ` 'nonce-${nonce}'` : "";
 
   return [
     "default-src 'self'",
-    `script-src 'self'${trustedScript}${development ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self'${development ? " 'unsafe-inline'" : trustedStyle}`,
+    `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
-    "img-src 'self'",
+    "img-src 'self' data:",
     "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'self'",
+    "form-action 'none'",
     "frame-ancestors 'none'",
+    ...(development ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }

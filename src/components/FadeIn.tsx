@@ -17,7 +17,7 @@ export function FadeIn({ children }: { children: ReactNode }) {
       observer.disconnect();
       void import("framer-motion/dom/mini").then(({ animate }) => {
         if (disposed || reduced.matches) return;
-        const animation = animate(target, { opacity: [0.94, 1], translate: ["0 8px", "0 0"] }, {
+        const animation = animate(target, { opacity: [0.97, 1], translate: ["0 8px", "0 0"] }, {
           duration: 0.32,
           ease: "easeOut",
         });

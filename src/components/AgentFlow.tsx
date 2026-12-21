@@ -46,8 +46,8 @@ function FlowDiagram({ vertical }: { vertical: boolean }) {
   );
 }
 
-export function AgentFlow({ staffCount }: { staffCount: string }) {
-  const figure = useRef<HTMLElement>(null);
+export function AgentFlow({ vertical = false }: { vertical?: boolean }) {
+  const figure = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const target = figure.current;
@@ -60,12 +60,10 @@ export function AgentFlow({ staffCount }: { staffCount: string }) {
   }, []);
 
   return (
-    <figure ref={figure} className="agent-card">
+    <div ref={figure} className="agent-card">
       <div role="img" aria-label="A Slack question goes to an agent. The agent uses hybrid search with dense retrieval and BM25, checks internal APIs, and returns a grounded answer.">
-        <FlowDiagram vertical={false} />
-        <FlowDiagram vertical />
+        <FlowDiagram vertical={vertical} />
       </div>
-      <figcaption className="font-mono">slack agent · used daily by {staffCount} staff</figcaption>
-    </figure>
+    </div>
   );
 }

@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { cv, cvSchema, dailySlackUsers, heroKeywords } from "./cv";
+import { cv, cvSchema, disputeMetrics, heroClaims, highlights, processSteps } from "./cv";
 
 const source = fileURLToPath(new URL("../", import.meta.url));
 const testFile = /(?:^|\/)__tests__\//u;
@@ -30,11 +30,24 @@ describe("CV foundation", () => {
     expect(cvSchema.safeParse(cv).success).toBe(true);
   });
 
-  it("sources hero keywords and the Slack usage count from the CV", () => {
-    const source = cv.summary.replace(/\bautomations\b/g, "automation");
-    for (const keyword of heroKeywords) expect(source).toContain(keyword);
-    expect(dailySlackUsers).toMatch(/^\d+\+$/);
-    expect(cv.experience[0].highlights[0]).toContain(dailySlackUsers + " staff");
+  it("supports every hero claim in the CV summary", () => {
+    for (const claim of heroClaims) expect(cv.summary).toContain(claim);
+  });
+
+  it("traces the stats, project metrics and process to CV evidence", () => {
+    const sourceEntries = new Map([
+      ...cv.experience.map(({ company, highlights }) => [company, highlights.join(" ")] as const),
+      ...cv.projects.map(({ name, highlights }) => [name, highlights.join(" ")] as const),
+    ]);
+    for (const { source, value } of highlights) {
+      expect(sourceEntries.get(source), source).toContain(value);
+    }
+    for (const { label, evidence } of disputeMetrics.items) {
+      expect(sourceEntries.get(disputeMetrics.source), label).toContain(evidence);
+    }
+    for (const step of processSteps) {
+      for (const words of step.evidence) expect(sourceEntries.get(step.source), step.title).toContain(words);
+    }
   });
 
   it("keeps phone numbers, email addresses and em dashes out of site source", async () => {

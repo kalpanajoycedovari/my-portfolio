@@ -193,7 +193,48 @@ export const cv: CV = {
     "Hindi"
   ]
 };
-export const heroKeywords = ["AI agents", "RAG", "workflow automation"] as const;
 
-export const dailySlackUsers =
-  cv.experience[0].highlights[0].match(/\b\d+\+(?= staff)/)?.[0] ?? "";
+export const portfolioUrl = "https://my-portfolio-taupe-kappa-13.vercel.app";
+
+export const demoHostingNote = "Free hosting: first load can take up to a minute.";
+
+export const heroClaims = [
+  "AI agents",
+  "retrieval-augmented generation (RAG) pipelines",
+  "workflow automations",
+] as const;
+
+export const highlights = [
+  { value: "10+", label: "Staff use my Slack agent daily", source: cv.experience[0].company },
+  { value: "40%", label: "Faster support response", source: cv.experience[1].company, approximate: true },
+  { value: "126", label: "Automated tests shipped", source: cv.projects[0].name },
+] as const satisfies ReadonlyArray<{ value: string; label: string; source: string; approximate?: true }>;
+
+export const disputeMetrics = {
+  source: cv.projects[0].name,
+  items: [
+    { label: "ROC-AUC 0.76", evidence: "ROC-AUC 0.76" },
+    { label: "100% grounded", evidence: "100% grounded" },
+    { label: "5/5 injections blocked", evidence: "5 of 5 injections blocked" },
+    { label: "126 tests", evidence: "126 pytest tests" },
+  ],
+} as const;
+
+export const processSteps = [
+  {
+    title: "Mask data", description: "Develop against masked sample data.",
+    source: cv.experience[0].company, evidence: ["Developed against masked sample data"],
+  },
+  {
+    title: "Ground", description: "Hybrid search over source records.",
+    source: cv.experience[0].company, evidence: ["used hybrid search", "ground answers in source records"],
+  },
+  {
+    title: "Test", description: "pytest suites and GitHub Actions CI.",
+    source: cv.projects[0].name, evidence: ["pytest tests and GitHub Actions CI"],
+  },
+  {
+    title: "Ship", description: "Human approval before chargeback submission.",
+    source: cv.projects[0].name, evidence: ["human approval and exactly-once submission"],
+  },
+] as const;

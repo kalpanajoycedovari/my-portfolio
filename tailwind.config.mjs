@@ -2,9 +2,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-instrument-serif)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
+        display: ["var(--font-playfair)", "Georgia", "serif"],
+        sans: ["var(--font-jost)", "system-ui", "sans-serif"],
+        signature: ["var(--font-allura)", "cursive"],
       },
     },
   },

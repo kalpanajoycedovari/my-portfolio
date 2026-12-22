@@ -55,45 +55,39 @@ export const cv: CV = {
     linkedin: "https://linkedin.com/in/kalpanajoycedovari",
     github: "https://github.com/kalpanajoycedovari"
   },
-  summary: "I’m an AI engineer with an MSc in Artificial Intelligence and experience building AI agents, retrieval-augmented generation (RAG) pipelines and workflow automations. At Build Halt, I built a Slack agent that 10+ staff used daily to look up client activity and expenses across internal systems. I’ve worked with customer support teams to automate manual tasks, and teaching Python and Java has helped me explain technical ideas to people with different levels of experience.",
+  summary: "AI Engineer with an MSc in Artificial Intelligence, building LLM agents, retrieval-augmented generation (RAG) pipelines and workflow automation in Python. At Build Halt, delivered a Slack agent in daily production use by 10+ staff, grounding answers in internal APIs and built on masked data. Builds FastAPI services on PostgreSQL with automated testing, CI and evaluation, keeping humans in the loop where decisions carry risk. Explains technical trade-offs clearly to non-technical colleagues.",
   skills: {
     "Programming": [
       "Python",
       "Java",
-      "JavaScript",
       "TypeScript",
+      "JavaScript",
       "SQL"
     ],
     "AI Engineering": [
       "LLM agents",
       "RAG",
-      "hybrid search (dense retrieval and BM25)",
+      "hybrid search (BM25 and dense retrieval)",
       "RAG evaluation (RAGAS)",
       "LangChain",
-      "LangGraph",
-      "n8n",
-      "Qdrant"
+      "LangGraph"
     ],
     "Software Engineering": [
       "FastAPI",
-      "REST API integration",
-      "Slack API",
-      "Stripe API",
+      "REST APIs",
       "pytest",
       "Git",
       "GitHub Actions",
-      "Docker",
-      "data masking"
+      "Docker"
     ],
     "Data and Deployment": [
       "PostgreSQL",
       "MongoDB",
+      "Qdrant",
       "pandas",
       "scikit-learn",
-      "AWS App Runner",
-      "Azure Container Apps",
-      "Render",
-      "Vercel"
+      "AWS",
+      "Azure"
     ]
   },
   experience: [
@@ -219,9 +213,9 @@ export const portfolioUrl = "https://my-portfolio-taupe-kappa-13.vercel.app";
 export const demoHostingNote = "Free hosting: first load can take up to a minute.";
 
 export const heroClaims = [
-  "AI agents",
+  "LLM agents",
   "retrieval-augmented generation (RAG) pipelines",
-  "workflow automations",
+  "workflow automation",
 ] as const;
 
 export const highlights = [
